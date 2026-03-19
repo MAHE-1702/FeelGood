@@ -1085,7 +1085,14 @@ function RegisterPopup() {
     };
   }, []);
 
-  const close = useCallback(() => setVisible(false), []);
+  const close = useCallback(() => {
+    setVisible(false);
+    // Reset state after popup closes so it's fresh for next time
+    setTimeout(() => {
+      setStatus('idle');
+      setForm({ name: '', age: '', issue: '', payment: 'no' });
+    }, 300);
+  }, []);
 
   const handleOverlayClick = useCallback((e) => {
     if (e.target === e.currentTarget && status !== 'submitting') close();
